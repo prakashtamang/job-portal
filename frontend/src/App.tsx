@@ -1,12 +1,12 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
-import Home from "./components/Home";
-import Login from "./components/auth/Login";
-import Signup from "./components/auth/Signup";
+import HomePage from "./pages/HomePage";
+import Login from "./pages/auth/Login";
+import Signup from "./pages/auth/Signup";
 
 const appRouter = createBrowserRouter([
   {
     path: "/",
-    element: <Home />,
+    element: <HomePage />,
   },
   {
     path: "/login",

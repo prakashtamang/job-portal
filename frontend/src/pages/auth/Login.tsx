@@ -1,4 +1,4 @@
-import Navbar from "../shared/Navbar";
+import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
@@ -8,7 +8,10 @@ import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { USER_API_END_POINT } from "@/utils/constant";
 import axios from "axios";
-import { toast } from "../ui/toast";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoading } from "@/redux/authSlice.js";
+import { Loader2 } from "lucide-react";
+import { toast } from "@/components/ui/toast";
 
 const Login = () => {
   const [input, setInput] = useState({
@@ -18,6 +21,8 @@ const Login = () => {
   });
 
   const navigate = useNavigate();
+  const { loading } = useSelector((store) => store.auth);
+  const dispatch = useDispatch();
 
   const changeEventHandler = (e) => {
     setInput((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -26,6 +31,7 @@ const Login = () => {
   const submitHandler = async (e) => {
     e.preventDefault();
     try {
+      dispatch(setLoading(true));
       const res = await axios.post(`${USER_API_END_POINT}/login`, input, {
         withCredentials: true,
       });
@@ -43,6 +49,8 @@ const Login = () => {
           error.message ||
           "Something went wrong",
       });
+    } finally {
+      dispatch(setLoading(false));
     }
   };
   return (
@@ -99,9 +107,15 @@ const Login = () => {
             </Field>
 
             <Field>
-              <Button type="submit" className="w-full">
-                Login
-              </Button>
+              {loading ? (
+                <Button className={"w-ful"}>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Please wait
+                </Button>
+              ) : (
+                <Button type="submit" className="w-full">
+                  Login
+                </Button>
+              )}
             </Field>
             <span className="text-sm">
               Don't have an account?{" "}

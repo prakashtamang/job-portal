@@ -1,4 +1,4 @@
-import Navbar from "../shared/Navbar";
+import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
@@ -8,7 +8,10 @@ import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import axios from "axios";
 import { USER_API_END_POINT } from "@/utils/constant";
-import { toast } from "../ui/toast";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoading } from "@/redux/authSlice.js";
+import { Loader2 } from "lucide-react";
+import { toast } from "@/components/ui/toast";
 
 const Signup = () => {
   const [input, setInput] = useState({
@@ -21,6 +24,8 @@ const Signup = () => {
   });
 
   const navigate = useNavigate();
+  const { loading } = useSelector((store) => store.auth);
+  const dispatch = useDispatch();
 
   const changeEventHandler = (e) => {
     setInput((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -45,6 +50,7 @@ const Signup = () => {
     }
 
     try {
+      dispatch(setLoading(true));
       const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
         withCredentials: true,
       });
@@ -62,6 +68,8 @@ const Signup = () => {
           error.message ||
           "Something went wrong",
       });
+    } finally {
+      dispatch(setLoading(false));
     }
   };
 
@@ -150,9 +158,15 @@ const Signup = () => {
             </div>
 
             <Field>
-              <Button type="submit" className="w-full">
-                Signup
-              </Button>
+              {loading ? (
+                <Button className={"w-ful"}>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Please wait
+                </Button>
+              ) : (
+                <Button type="submit" className="w-full">
+                  Signup
+                </Button>
+              )}
             </Field>
             <span className="text-sm">
               Already have an account?{" "}
