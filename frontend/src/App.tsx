@@ -4,6 +4,7 @@ import LoginPage from "./pages/auth/LoginPage";
 import SignupPage from "./pages/auth/SignupPage";
 import JobsPage from "./pages/JobsPage";
 import BrowsePage from "./pages/BrowsePage";
+import ProfilePage from "./pages/ProfilePage";
 
 const appRouter = createBrowserRouter([
   {
@@ -18,6 +19,10 @@ const appRouter = createBrowserRouter([
 
   { path: "/jobs", element: <JobsPage /> },
   { path: "/browse", element: <BrowsePage /> },
+  {
+    path: "/profile",
+    element: <ProfilePage />,
+  },
 ]);
 
 function App() {

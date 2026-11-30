@@ -9,7 +9,7 @@ import { useState } from "react";
 import { USER_API_END_POINT } from "@/utils/constant";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoading } from "@/redux/authSlice.js";
+import { setLoading, setUser } from "@/redux/authSlice.js";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 
@@ -37,6 +37,7 @@ const Login = () => {
       });
 
       if (res.data.success) {
+        dispatch(setUser(res.data.user));
         navigate("/");
         toast.add({ type: "success", description: res.data.message });
       }
