@@ -1,7 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import HomePage from "./pages/HomePage";
-import Login from "./pages/auth/Login";
-import Signup from "./pages/auth/Signup";
+import LoginPage from "./pages/auth/LoginPage";
+import SignupPage from "./pages/auth/SignupPage";
+import JobsPage from "./pages/JobsPage";
 
 const appRouter = createBrowserRouter([
   {
@@ -10,9 +11,11 @@ const appRouter = createBrowserRouter([
   },
   {
     path: "/login",
-    element: <Login />,
+    element: <LoginPage />,
   },
-  { path: "/signup", element: <Signup /> },
+  { path: "/signup", element: <SignupPage /> },
+
+  { path: "/jobs", element: <JobsPage /> },
 ]);
 
 function App() {
