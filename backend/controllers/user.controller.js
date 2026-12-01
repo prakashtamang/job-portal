@@ -1,6 +1,8 @@
 import { User } from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import getDataUri from "../utils/datauri.js";
+import cloudinary from "../utils/cloudinary.js";
 
 // Register
 export const register = async (req, res) => {
@@ -13,6 +15,10 @@ export const register = async (req, res) => {
         success: false,
       });
     }
+
+    const file = req.file;
+    const fileUri = getDataUri(file);
+    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -29,6 +35,9 @@ export const register = async (req, res) => {
       phoneNumber,
       password: hashedPassword,
       role,
+      profile: {
+        profilePhoto: cloudResponse.secure_url,
+      },
     });
 
     return res.status(201).json({
@@ -147,16 +156,7 @@ export const updateProfile = async (req, res) => {
     const { fullname, email, phoneNumber, bio, skills } = req.body;
     const file = req.file;
 
-    // Convert skills string into array
-    let skillsArray;
-    if (skillsArray) {
-      skillsArray = skills
-        .split(",")
-        .map((skill) => skill.trim())
-        .filter(Boolean);
-    }
-
-    // Get user ID from authentication middleware
+    const fileUri = getDataUri(file);
     const userId = req.id;
 
     let user = await User.findById(userId);
@@ -195,7 +195,19 @@ export const updateProfile = async (req, res) => {
         .map((skill) => skill.trim())
         .filter(Boolean);
     }
-    // Resume/file upload logic will go here
+
+    // Upload resume only when a new file is provided
+    if (file) {
+      const fileUri = getDataUri(file);
+
+      const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
+        folder: "resumes",
+        resource_type: "raw",
+      });
+
+      user.profile.resume = cloudResponse.secure_url;
+      user.profile.resumeOriginalName = file.originalname;
+    }
 
     await user.save();
 

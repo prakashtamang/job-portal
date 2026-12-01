@@ -5,11 +5,16 @@ import { Contact, Mail, Pen, SpaceIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import AppliedJobTable from "@/components/AppliedJobTable";
+import UpdateProfileDialogue from "@/components/UpdateProfileDialogue";
+import { useState } from "react";
+import { useSelector } from "react-redux";
 
-const skills = ["Html", "Css", "Javascript", "Reactjs"];
+// const skills = ["Html", "Css", "Javascript", "Reactjs"];
 const hasResume = true;
 
 const ProfilePage = () => {
+  const [open, setOpen] = useState(false);
+  const { user } = useSelector((store) => store.auth);
   return (
     <div>
       <Navbar />
@@ -18,41 +23,42 @@ const ProfilePage = () => {
           <div className="flex items-center gap-4">
             <Avatar className="h-24 w-24">
               <AvatarImage
-                src="https://github.com/shadcn.png"
+                src={user?.profile?.profilePhoto}
                 alt="Profile"
                 className="grayscale"
               />
             </Avatar>
             <div>
-              <h1 className="font-medium text-xl">Full Name</h1>
-              <p>
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Doloribus labore placeat praesentium rerum debitis beatae,
-                soluta eveniet laboriosam corrupti, quam, sit totam suscipit
-                distinctio expedita?
-              </p>
+              <h1 className="font-medium text-xl">{user?.fullname}</h1>
+              <p>{user?.profile?.bio}</p>
             </div>
           </div>
-          <Button className="text-right" variant="outline">
+          <Button
+            onClick={() => setOpen(true)}
+            className="text-right"
+            variant="outline"
+          >
             <Pen />
           </Button>
         </div>
         <div className="my-5">
           <div className="flex items-center gap-3 my-2">
             <Mail />
-            <span>yourmail@mail.com</span>
+            <span>{user?.email}</span>
           </div>
           <div className="flex items-center gap-3 my-2">
             <Contact />
-            <span>9841xxxxxx</span>
+            <span>{user?.phoneNumber}</span>
           </div>
         </div>
 
         <div className="my-5">
           <h1>Skills</h1>
           <div className="flex items-center gap-1">
-            {skills.length !== 0 ? (
-              skills.map((item, index) => <Badge>{item}</Badge>)
+            {user?.profile?.skills?.length !== 0 ? (
+              user?.profile?.skills?.map((skill, index) => (
+                <Badge>{skill}</Badge>
+              ))
             ) : (
               <span>NA</span>
             )}
@@ -63,11 +69,12 @@ const ProfilePage = () => {
           <Label className="text-md font-bold">Resume</Label>
           {hasResume ? (
             <a
-              target="blank"
-              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={user?.profile?.resume}
               className="text-blue-500 w-full hover:underline cursor-pointer"
             >
-              Download Resume
+              {user?.profile?.resumeOriginalName}
             </a>
           ) : (
             <span>NA</span>
@@ -79,6 +86,7 @@ const ProfilePage = () => {
         <h1 className="font-bold text-lg my-5">Applied Jobs</h1>
         <AppliedJobTable />
       </div>
+      <UpdateProfileDialogue open={open} setOpen={setOpen} />
     </div>
   );
 };
