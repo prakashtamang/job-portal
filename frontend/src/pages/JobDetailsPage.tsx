@@ -1,29 +1,98 @@
 import Navbar from "@/components/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { APPLICATION_API_END_POINT, JOB_API_END_POINT } from "@/utils/constant";
+import { setSingleJob } from "@/redux/jobSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router";
+import { toast } from "@/components/ui/toast";
 
 const JobDetailsPage = () => {
-  const isApplied = false;
+  const [loading, setLoading] = useState(false);
+  const { singleJob } = useSelector((store) => store.job);
+  const { user } = useSelector((store) => store.auth);
+  const isIntiallyApplied =
+    singleJob?.applications?.some(
+      (application) => application.applicant === user?._id,
+    ) || false;
+  const [isApplied, setIsApplied] = useState(isIntiallyApplied);
+  const params = useParams();
+  const jobId = params.id;
+  const dispatch = useDispatch();
+
+  const applyJobHandler = async () => {
+    try {
+      const res = await axios.get(
+        `${APPLICATION_API_END_POINT}/apply/${jobId}`,
+        { withCredentials: true },
+      );
+
+      if (res.data.success) {
+        setIsApplied(true); // Update the local state
+        const updatedSingleJob = {
+          ...singleJob,
+          applications: [...singleJob.applications, { applicant: user?._id }],
+        };
+        dispatch(setSingleJob(updatedSingleJob)); // helps us to real time UI update
+        toast.add({
+          type: "success",
+          description: res.data.message,
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      toast.add({
+        type: "error",
+        description: error.response.data.message,
+      });
+    }
+  };
+
+  useEffect(() => {
+    const fetchSingleJob = async () => {
+      try {
+        const res = await axios.get(`${JOB_API_END_POINT}/get/${jobId}`, {
+          withCredentials: true,
+        });
+        if (res.data.success) {
+          dispatch(setSingleJob(res.data.job));
+          setIsApplied(
+            res.data.job.applications.some(
+              (application) => application.applicant === user?._id,
+            ),
+          ); // Ensure the state is in sync with fetched data
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchSingleJob();
+  }, [jobId, dispatch, user?._id]);
+
   return (
     <div>
       <Navbar />
       <div className="max-w-7xl mx-auto my-10">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-xl">Frontend Developer</h1>
+            <h1 className="font-bold text-xl">{singleJob?.title}</h1>
             <div className="flex items-center gap-2 mt-4">
               <Badge className={"text-blue-700 font-bold"} variant="outline">
-                12 Positions
+                {singleJob?.position} Positions
               </Badge>
               <Badge className={"text-[#F83002] font-bold"} variant="outline">
-                Full Time
+                {singleJob?.jobType}
               </Badge>
               <Badge className={"text-[#7209b7] font-bold"} variant="outline">
-                30k -45k/month
+                {singleJob?.salary} /month
               </Badge>
             </div>
           </div>
           <Button
+            onClick={isApplied ? null : applyJobHandler}
+            disabled={isApplied}
             className={`rounded-lg ${isApplied ? "bg-gray-600 cursor-not-allowed" : "bg-[#7209b7] hover:bg-[#5f32ad]"}`}
           >
             {isApplied ? "Already Applied" : "Apply Now"}
@@ -36,39 +105,44 @@ const JobDetailsPage = () => {
           <h1 className="font-bold my-1">
             Role:{" "}
             <span className="pl-4 font-normal text-gray-800">
-              Frontend Developer
+              {singleJob?.title}
             </span>
           </h1>
           <h1 className="font-bold my-1">
             Location:{" "}
-            <span className="pl-4 font-normal text-gray-800">Kathmandu</span>
+            <span className="pl-4 font-normal text-gray-800">
+              {singleJob?.location}
+            </span>
           </h1>
           <h1 className="font-bold my-1">
             Description:{" "}
             <span className="pl-4 font-normal text-gray-800">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et
-              suscipit perspiciatis vero nulla necessitatibus? Quibusdam quidem
-              magni enim necessitatibus, quos odio? Unde sint repudiandae
-              perspiciatis!
+              {singleJob?.description}
             </span>
           </h1>
           <h1 className="font-bold my-1">
             Experience:{" "}
-            <span className="pl-4 font-normal text-gray-800">2 yrs</span>
+            <span className="pl-4 font-normal text-gray-800">
+              {singleJob?.experienceLevel} yrs
+            </span>
           </h1>
           <h1 className="font-bold my-1">
             Salary:{" "}
             <span className="pl-4 font-normal text-gray-800">
-              30k-45k/month
+              {singleJob?.salary} /month
             </span>
           </h1>
           <h1 className="font-bold my-1">
             Total Applicants:{" "}
-            <span className="pl-4 font-normal text-gray-800">4</span>
+            <span className="pl-4 font-normal text-gray-800">
+              {singleJob?.applications?.length}
+            </span>
           </h1>
           <h1 className="font-bold my-1">
             Posted Date:{" "}
-            <span className="pl-4 font-normal text-gray-800">Nov 10, 2026</span>
+            <span className="pl-4 font-normal text-gray-800">
+              {singleJob?.createdAt.split("T")[0]}
+            </span>
           </h1>
         </div>
       </div>
