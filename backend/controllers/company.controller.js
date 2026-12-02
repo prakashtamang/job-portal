@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import { Company } from "../models/company.model.js";
+import getDataUri from "../utils/datauri.js";
+import cloudinary from "../utils/cloudinary.js";
 
 export const registerCompany = async (req, res) => {
   try {
@@ -93,14 +95,20 @@ export const getCompanyById = async (req, res) => {
 
 export const updateCompany = async (req, res) => {
   try {
+    const { id } = req.params;
     const { name, description, website, location } = req.body;
     const file = req.file;
 
-    const updateData = { name, description, website, location };
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        message: "Invalid company ID",
+        success: false,
+      });
+    }
 
-    const company = await Company.findByIdAndUpdate(req.params.id, updateData, {
-      new: true,
-      runValidators: true,
+    let company = await Company.findOne({
+      _id: id,
+      userId: req.id,
     });
 
     if (!company) {
@@ -110,13 +118,34 @@ export const updateCompany = async (req, res) => {
       });
     }
 
+    const updateData = {
+      name,
+      description,
+      website,
+      location,
+    };
+
+    if (file) {
+      const fileUri = getDataUri(file);
+
+      const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+
+      updateData.logo = cloudResponse.secure_url;
+    }
+
+    company = await Company.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+    });
+
     return res.status(200).json({
       message: "Company information updated successfully",
       company,
       success: true,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Update company error:", error);
+
     return res.status(500).json({
       message: "Internal server error",
       success: false,

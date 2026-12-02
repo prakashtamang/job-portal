@@ -1,6 +1,7 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import authSlice from "./authSlice";
 import jobSlice from "./jobSlice";
+import companySlice from "./companySlice";
 
 import {
   persistReducer,
@@ -16,10 +17,6 @@ import {
 import storageModule from "redux-persist/lib/storage";
 const storage = storageModule.default || storageModule;
 
-console.log("Storage:", storage);
-console.log("getItem:", storage.getItem);
-console.log("setItem:", storage.setItem);
-
 const persistConfig = {
   key: "root",
   version: 1,
@@ -29,6 +26,7 @@ const persistConfig = {
 const rootReducer = combineReducers({
   auth: authSlice,
   job: jobSlice,
+  company: companySlice,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
