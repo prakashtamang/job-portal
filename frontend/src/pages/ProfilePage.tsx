@@ -8,11 +8,13 @@ import AppliedJobTable from "@/components/AppliedJobTable";
 import UpdateProfileDialogue from "@/components/UpdateProfileDialogue";
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import useGetAppliedJobs from "@/hooks/useGetAppliedJobs";
 
 // const skills = ["Html", "Css", "Javascript", "Reactjs"];
 const hasResume = true;
 
 const ProfilePage = () => {
+  useGetAppliedJobs();
   const [open, setOpen] = useState(false);
   const { user } = useSelector((store) => store.auth);
   return (

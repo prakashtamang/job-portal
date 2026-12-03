@@ -45,7 +45,7 @@ const Navbar = () => {
         <div>
           <Link to="/">
             <h1 className="text-2xl font-bold">
-              Job <span className="text-[#F83022]">Portal</span>
+              Job <span className="text-[#F83022]">Hunt</span>
             </h1>
           </Link>
         </div>
