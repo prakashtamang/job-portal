@@ -13,9 +13,8 @@ const jobSchema = new mongoose.Schema(
     },
     requirements: [{ type: String }],
     salary: {
-      type: Number,
+      type: String,
       required: true,
-      min: 0,
     },
     experienceLevel: {
       type: Number,

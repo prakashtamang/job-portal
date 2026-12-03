@@ -33,16 +33,6 @@ export const postJob = async (req, res) => {
       });
     }
 
-    // Validate salary
-    const numericSalary = Number(salary);
-
-    if (!Number.isFinite(numericSalary) || numericSalary <= 0) {
-      return res.status(400).json({
-        message: "Please provide a valid salary",
-        success: false,
-      });
-    }
-
     // Format requirements
     const formattedRequirements = Array.isArray(requirements)
       ? requirements.map((item) => item.trim()).filter(Boolean)
@@ -65,7 +55,7 @@ export const postJob = async (req, res) => {
       title: title.trim(),
       description: description.trim(),
       requirements: formattedRequirements,
-      salary: numericSalary,
+      salary,
       location: location.trim(),
       jobType,
       experienceLevel: experience,
@@ -151,7 +141,12 @@ export const getAdminJobs = async (req, res) => {
       path: "company",
       createdAt: -1,
     });
-
+    if (!jobs) {
+      return res.status(404).json({
+        message: "Jobs not found.",
+        success: false,
+      });
+    }
     return res.status(200).json({
       jobs,
       success: true,
