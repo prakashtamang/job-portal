@@ -10,6 +10,8 @@ import CompaniesPage from "./pages/admin/CompaniesPage";
 import AdminJobsPage from "./pages/admin/AdminJobsPage";
 import CompanyCreate from "./pages/admin/CompanyCreate";
 import CompanySetup from "./pages/admin/CompanySetup";
+import PostJobPage from "./pages/admin/PostJobPage";
+import ApplicantsPage from "./pages/admin/ApplicantsPage";
 
 const appRouter = createBrowserRouter([
   {
@@ -49,6 +51,15 @@ const appRouter = createBrowserRouter([
   {
     path: "/admin/jobs",
     element: <AdminJobsPage />,
+  },
+  {
+    path: "/admin/jobs/create",
+    element: <PostJobPage />,
+  },
+
+  {
+    path: "/admin/jobs/:id/applicants",
+    element: <ApplicantsPage />,
   },
 ]);
 

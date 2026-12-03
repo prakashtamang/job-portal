@@ -11,13 +11,17 @@ const JobCard = ({ job }) => {
     const createdAt = new Date(mongoDBTime);
     const currentTime = new Date();
     const timeDifference = currentTime - createdAt;
-    return Math.floor(timeDifference / (14*60*60*1000))
-  }
-  
+    return Math.floor(timeDifference / (14 * 60 * 60 * 1000));
+  };
+
   return (
     <div className="p-5 rounded-md shadow-xl bg-white border border-gray-100">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500">{getDateDifference(job?.createdAt)===0 ? "Today" : `${getDateDifference(job?.createdAt)} days ago`}</p>
+        <p className="text-sm text-gray-500">
+          {getDateDifference(job?.createdAt) === 0
+            ? "Today"
+            : `${getDateDifference(job?.createdAt)} days ago`}
+        </p>
         <Button variant="outline" className="rounded-full" size="icon">
           <Bookmark />
         </Button>
@@ -26,7 +30,7 @@ const JobCard = ({ job }) => {
       <div className="flex items-center gap-2 my-2">
         <Button className="p-6" variant="outline" size="icon">
           <Avatar>
-            <AvatarImage src="https://github.com/shadcn.png" />
+            <AvatarImage src={job?.company?.logo} />
           </Avatar>
         </Button>
         <div>
