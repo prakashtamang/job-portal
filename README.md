@@ -154,10 +154,10 @@ Authentication and security features include:
 
 The application uses **Multer** to handle file uploads and **Cloudinary** for cloud-based file storage. Applicants can upload profile-related documents such as profile pictures and resumes.
 
-## 📄 License
+## License
 
 This project is developed for learning and portfolio purposes. You can modify and enhance it according to your requirements.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+If you find this project interesting, consider giving the repository a star ⭐!
