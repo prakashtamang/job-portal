@@ -12,6 +12,8 @@ import CompanyCreate from "./pages/admin/CompanyCreate";
 import CompanySetup from "./pages/admin/CompanySetup";
 import PostJobPage from "./pages/admin/PostJobPage";
 import ApplicantsPage from "./pages/admin/ApplicantsPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ProtectedRoute from "./pages/admin/ProtectedRoute";
 
 const appRouter = createBrowserRouter([
   {
@@ -35,31 +37,57 @@ const appRouter = createBrowserRouter([
     element: <JobDetailsPage />,
   },
 
+  { path: "*", element: <NotFoundPage /> },
+
   // Admin Page
   {
     path: "/admin/companies",
-    element: <CompaniesPage />,
+    element: (
+      <ProtectedRoute>
+        <CompaniesPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/admin/companies/create",
-    element: <CompanyCreate />,
+    element: (
+      <ProtectedRoute>
+        <CompanyCreate />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/admin/companies/:id",
-    element: <CompanySetup />,
+    element: (
+      <ProtectedRoute>
+        <CompanySetup />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/admin/jobs",
-    element: <AdminJobsPage />,
+    element: (
+      <ProtectedRoute>
+        <AdminJobsPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/admin/jobs/create",
-    element: <PostJobPage />,
+    element: (
+      <ProtectedRoute>
+        <PostJobPage />
+      </ProtectedRoute>
+    ),
   },
 
   {
     path: "/admin/jobs/:id/applicants",
-    element: <ApplicantsPage />,
+    element: (
+      <ProtectedRoute>
+        <ApplicantsPage />
+      </ProtectedRoute>
+    ),
   },
 ]);
 
