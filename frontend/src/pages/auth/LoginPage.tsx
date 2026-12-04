@@ -1,17 +1,17 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import axios from "axios";
+import { USER_API_END_POINT } from "@/utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoading, setUser } from "@/redux/authSlice.js";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Link, useNavigate } from "react-router";
-import { useEffect, useState } from "react";
-import { USER_API_END_POINT } from "@/utils/constant";
-import axios from "axios";
-import { useDispatch, useSelector } from "react-redux";
-import { setLoading, setUser } from "@/redux/authSlice.js";
-import { Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
+import { Loader2 } from "lucide-react";
 
 const Login = () => {
   const [input, setInput] = useState({
@@ -103,8 +103,8 @@ const Login = () => {
                 className="flex items-center"
               >
                 <div className="flex items-center gap-3">
-                  <RadioGroupItem value="student" id="r1" />
-                  <Label htmlFor="r1">Student</Label>
+                  <RadioGroupItem value="applicant" id="r1" />
+                  <Label htmlFor="r1">Applicant</Label>
                 </div>
 
                 <div className="flex items-center gap-3">

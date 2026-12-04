@@ -1,3 +1,6 @@
+import axios from "axios";
+import { APPLICATION_API_END_POINT } from "@/utils/constant";
+import { useSelector } from "react-redux";
 import {
   Table,
   TableBody,
@@ -12,11 +15,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { toast } from "@/components/ui/toast";
-import axios from "axios";
-import { useSelector } from "react-redux";
 import { MoreHorizontal } from "lucide-react";
-import { APPLICATION_API_END_POINT } from "@/utils/constant";
+import { toast } from "@/components/ui/toast";
 
 const shortlistingStatus = ["Accepted", "Rejected"];
 

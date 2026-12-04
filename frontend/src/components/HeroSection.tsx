@@ -1,9 +1,9 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { setSearchedQuery } from "@/redux/jobSlice";
 import { Button } from "@base-ui/react";
 import { Search } from "lucide-react";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router";
-import { setSearchedQuery } from "@/redux/jobSlice";
 
 const HeroSection = () => {
   const [query, setQuery] = useState("");

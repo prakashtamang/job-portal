@@ -1,8 +1,8 @@
-import FilterCard from "@/components/FilterCard";
-import JobCard from "@/components/JobCard";
-import Navbar from "@/components/Navbar";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import Navbar from "@/components/Navbar";
+import JobCard from "@/components/JobCard";
+import FilterCard from "@/components/FilterCard";
 
 const JobsPage = () => {
   const { allJobs, searchedQuery } = useSelector((store) => store.job);

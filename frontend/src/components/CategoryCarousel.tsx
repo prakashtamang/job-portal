@@ -1,3 +1,6 @@
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { setSearchedQuery } from "@/redux/jobSlice";
 import {
   Carousel,
   CarouselContent,
@@ -6,9 +9,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router";
-import { useDispatch } from "react-redux";
-import { setSearchedQuery } from "@/redux/jobSlice";
 
 const category = [
   "Frontend Developer",

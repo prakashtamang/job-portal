@@ -1,12 +1,11 @@
+import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Bookmark } from "lucide-react";
-import { useNavigate } from "react-router";
 
 const JobCard = ({ job }) => {
   const navigate = useNavigate();
-
   const getDateDifference = (mongoDBTime) => {
     const createdAt = new Date(mongoDBTime);
     const currentTime = new Date();

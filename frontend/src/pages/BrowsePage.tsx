@@ -1,9 +1,9 @@
-import JobCard from "@/components/JobCard";
-import Navbar from "@/components/Navbar";
-import useGetAllJobs from "@/hooks/useGetAllJobs";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchedQuery } from "@/redux/jobSlice";
+import useGetAllJobs from "@/hooks/useGetAllJobs";
+import Navbar from "@/components/Navbar";
+import JobCard from "@/components/JobCard";
 
 const BrowsePage = () => {
   useGetAllJobs();

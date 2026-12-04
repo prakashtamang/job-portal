@@ -1,12 +1,12 @@
-import Navbar from "@/components/Navbar";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import useGetAllAdminJobs from "@/hooks/useGetAllAdminJobs";
 import { useDispatch } from "react-redux";
 import { setSearchJobByText } from "@/redux/jobSlice";
+import Navbar from "@/components/Navbar";
 import AdminJobsTable from "@/components/AdminJobsTable";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const AdminJobsPage = () => {
   useGetAllAdminJobs();

@@ -1,3 +1,8 @@
+import { useState } from "react";
+import axios from "axios";
+import { USER_API_END_POINT } from "@/utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "@/redux/authSlice";
 import {
   Dialog,
   DialogContent,
@@ -8,18 +13,12 @@ import {
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2 } from "lucide-react";
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
-import { USER_API_END_POINT } from "@/utils/constant";
-import { setUser } from "@/redux/authSlice";
 import { toast } from "@/components/ui/toast";
+import { Loader2 } from "lucide-react";
 
 const UpdateProfileDialogue = ({ open, setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useSelector((store) => store.auth);
-
   const [input, setInput] = useState({
     fullname: user?.fullname || "",
     email: user?.email || "",
@@ -28,7 +27,6 @@ const UpdateProfileDialogue = ({ open, setOpen }) => {
     skills: user?.profile?.skills?.map((skill) => skill) || "",
     file: user?.profile?.resume || "",
   });
-
   const dispatch = useDispatch();
 
   const changeEventHandler = (e) => {

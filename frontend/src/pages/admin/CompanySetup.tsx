@@ -1,15 +1,15 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import axios from "axios";
+import { COMPANY_API_END_POINT } from "@/utils/constant";
+import useGetCompanyById from "@/hooks/useGetCompanyById";
+import { useSelector } from "react-redux";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { COMPANY_API_END_POINT } from "@/utils/constant";
-import { useSelector } from "react-redux";
-import useGetCompanyById from "@/hooks/useGetCompanyById";
 
 const CompanySetup = () => {
   const params = useParams();

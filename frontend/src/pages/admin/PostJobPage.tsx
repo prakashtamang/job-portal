@@ -1,9 +1,9 @@
-import Navbar from "@/components/Navbar";
-import axios from "axios";
 import { useState } from "react";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import axios from "axios";
 import { JOB_API_END_POINT } from "@/utils/constant";
+import { useSelector } from "react-redux";
+import Navbar from "@/components/Navbar";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import {
@@ -161,7 +161,10 @@ const PostJobPage = () => {
                   <SelectGroup>
                     {companies.map((company) => {
                       return (
-                        <SelectItem value={company?.name?.toLowerCase()}>
+                        <SelectItem
+                          key={company?._id}
+                          value={company?.name?.toLowerCase()}
+                        >
                           {company.name}
                         </SelectItem>
                       );

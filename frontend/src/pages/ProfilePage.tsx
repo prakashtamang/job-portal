@@ -1,16 +1,15 @@
+import { useState } from "react";
+import useGetAppliedJobs from "@/hooks/useGetAppliedJobs";
+import { useSelector } from "react-redux";
 import Navbar from "@/components/Navbar";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Contact, Mail, Pen, SpaceIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Label } from "@/components/ui/label";
 import AppliedJobTable from "@/components/AppliedJobTable";
 import UpdateProfileDialogue from "@/components/UpdateProfileDialogue";
-import { useState } from "react";
-import { useSelector } from "react-redux";
-import useGetAppliedJobs from "@/hooks/useGetAppliedJobs";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Contact, Mail, Pen } from "lucide-react";
 
-// const skills = ["Html", "Css", "Javascript", "Reactjs"];
 const hasResume = true;
 
 const ProfilePage = () => {
@@ -60,7 +59,7 @@ const ProfilePage = () => {
           <div className="flex items-center gap-1">
             {user?.profile?.skills?.length !== 0 ? (
               user?.profile?.skills?.map((skill, index) => (
-                <Badge>{skill}</Badge>
+                <Badge key={index}>{skill}</Badge>
               ))
             ) : (
               <span>NA</span>

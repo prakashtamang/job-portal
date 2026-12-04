@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router";
+import { Badge } from "@/components/ui/badge";
 
 const LatestJobCards = ({ job }) => {
   const navigate = useNavigate();
@@ -24,7 +24,7 @@ const LatestJobCards = ({ job }) => {
           {job?.jobType}
         </Badge>
         <Badge className={"text-[#7209b7] font-bold"} variant="outline">
-          {job?.salary} /month
+          {job?.salary}
         </Badge>
       </div>
     </div>

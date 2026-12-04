@@ -1,14 +1,14 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import axios from "axios";
+import { COMPANY_API_END_POINT } from "@/utils/constant";
+import { useDispatch } from "react-redux";
+import { setSingleCompany } from "@/redux/companySlice";
 import Navbar from "@/components/Navbar";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router";
-import { useState } from "react";
-import axios from "axios";
-import { COMPANY_API_END_POINT } from "@/utils/constant";
 import { toast } from "@/components/ui/toast";
-import { useDispatch } from "react-redux";
-import { setSingleCompany } from "@/redux/companySlice";
 
 const CompanyCreate = () => {
   const navigate = useNavigate();

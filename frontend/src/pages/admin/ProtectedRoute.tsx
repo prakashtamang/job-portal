@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useSelector((store) => store.auth);

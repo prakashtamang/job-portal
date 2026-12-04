@@ -1,4 +1,8 @@
 import { Link, useNavigate } from "react-router";
+import axios from "axios";
+import { USER_API_END_POINT } from "@/utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "@/redux/authSlice";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -6,12 +10,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User2 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
-import { USER_API_END_POINT } from "@/utils/constant";
-import { setUser } from "@/redux/authSlice";
 import { toast } from "@/components/ui/toast";
+import { LogOut, User2 } from "lucide-react";
 
 const Navbar = () => {
   const { user } = useSelector((store) => store.auth);
@@ -119,7 +119,7 @@ const Navbar = () => {
                     </div>
                   </div>
                   <div className="flex flex-col my-2 text-gray-600">
-                    {user && user.role === "student" && (
+                    {user && user.role === "applicant" && (
                       <div className="flex w-fit items-center gap-2 cursor-pointer">
                         <User2 />
                         <Button variant="link">

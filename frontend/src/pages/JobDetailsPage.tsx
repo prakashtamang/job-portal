@@ -1,16 +1,15 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import axios from "axios";
+import { APPLICATION_API_END_POINT, JOB_API_END_POINT } from "@/utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { setSingleJob } from "@/redux/jobSlice";
 import Navbar from "@/components/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { APPLICATION_API_END_POINT, JOB_API_END_POINT } from "@/utils/constant";
-import { setSingleJob } from "@/redux/jobSlice";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router";
 import { toast } from "@/components/ui/toast";
 
 const JobDetailsPage = () => {
-  const [loading, setLoading] = useState(false);
   const { singleJob } = useSelector((store) => store.job);
   const { user } = useSelector((store) => store.auth);
   const isIntiallyApplied =
@@ -30,12 +29,12 @@ const JobDetailsPage = () => {
       );
 
       if (res.data.success) {
-        setIsApplied(true); // Update the local state
+        setIsApplied(true);
         const updatedSingleJob = {
           ...singleJob,
           applications: [...singleJob.applications, { applicant: user?._id }],
         };
-        dispatch(setSingleJob(updatedSingleJob)); // helps us to real time UI update
+        dispatch(setSingleJob(updatedSingleJob));
         toast.add({
           type: "success",
           description: res.data.message,
@@ -62,7 +61,7 @@ const JobDetailsPage = () => {
             res.data.job.applications.some(
               (application) => application.applicant === user?._id,
             ),
-          ); // Ensure the state is in sync with fetched data
+          );
         }
       } catch (error) {
         console.log(error);
@@ -86,7 +85,7 @@ const JobDetailsPage = () => {
                 {singleJob?.jobType}
               </Badge>
               <Badge className={"text-[#7209b7] font-bold"} variant="outline">
-                {singleJob?.salary} /month
+                {singleJob?.salary}
               </Badge>
             </div>
           </div>

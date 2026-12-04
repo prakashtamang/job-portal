@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
 import {
   Table,
   TableBody,
@@ -14,9 +17,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Edit2, MoreHorizontal } from "lucide-react";
-import { useNavigate } from "react-router";
-import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
 
 const CompaniesTable = () => {
   const { companies, searchCompanyByText } = useSelector(
@@ -24,6 +24,7 @@ const CompaniesTable = () => {
   );
   const [filterCompany, setFilterCompany] = useState(companies);
   const navigate = useNavigate();
+
   useEffect(() => {
     const filteredCompany =
       companies.length >= 0 &&
@@ -37,6 +38,7 @@ const CompaniesTable = () => {
       });
     setFilterCompany(filteredCompany);
   }, [companies, searchCompanyByText]);
+
   return (
     <div>
       <Table>
@@ -51,7 +53,7 @@ const CompaniesTable = () => {
         </TableHeader>
         <TableBody>
           {filterCompany?.map((company) => (
-            <tr>
+            <tr key={company?._id}>
               <TableCell>
                 <Avatar>
                   <AvatarImage src={company.logo} />

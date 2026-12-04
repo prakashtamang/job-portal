@@ -1,11 +1,11 @@
-import ApplicantsTable from "@/components/ApplicantsTable";
-import Navbar from "@/components/Navbar";
-import axios from "axios";
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
-import { setAllApplicants } from "@/redux/applicationSlice";
+import axios from "axios";
 import { APPLICATION_API_END_POINT } from "@/utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { setAllApplicants } from "@/redux/applicationSlice";
+import Navbar from "@/components/Navbar";
+import ApplicantsTable from "@/components/ApplicantsTable";
 
 const ApplicantsPage = () => {
   const params = useParams();
