@@ -6,15 +6,18 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { setSearchedQuery } from "@/redux/jobSlice";
 
 const category = [
-  "Frontend Development",
-  "Backend Development",
+  "Frontend Developer",
+  "Backend Developer",
   "Full Stack Development",
-  "WordPress Development",
+  "WordPress Developer",
   "Mobile App Development",
   "UI/UX Design",
-  "DevOps & Cloud",
+  "DevOps Engineer",
   "Data Science & AI",
   "Cybersecurity",
   "QA & Testing",
@@ -22,6 +25,12 @@ const category = [
   "IT Support & Networking",
 ];
 const CategoryCarousel = () => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const searchJobHandler = (query) => {
+    dispatch(setSearchedQuery(query));
+    navigate("/browse");
+  };
   return (
     <div>
       <Carousel className="w-full max-w-xl mx-auto my-20">
@@ -31,7 +40,11 @@ const CategoryCarousel = () => {
               key={index}
               className="basis-full sm:basis-1/2 md:basis-1/3"
             >
-              <Button variant="outline" className="rounded-full">
+              <Button
+                onClick={() => searchJobHandler(cat)}
+                variant="outline"
+                className="rounded-full"
+              >
                 {cat}
               </Button>
             </CarouselItem>

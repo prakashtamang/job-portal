@@ -155,18 +155,17 @@ export const updateProfile = async (req, res) => {
   try {
     const { fullname, email, phoneNumber, bio, skills } = req.body;
     const file = req.file;
-
-    const fileUri = getDataUri(file);
     const userId = req.id;
 
     let user = await User.findById(userId);
 
     if (!user) {
-      return res.status(400).json({
+      return res.status(404).json({
         message: "User not found",
         success: false,
       });
     }
+
     // Check email only if email is being updated
     if (email && email !== user.email) {
       const existingUser = await User.findOne({
@@ -190,19 +189,22 @@ export const updateProfile = async (req, res) => {
     if (bio !== undefined) user.profile.bio = bio;
 
     if (skills !== undefined) {
-      user.profile.skills = skills
-        .split(",")
-        .map((skill) => skill.trim())
-        .filter(Boolean);
+      user.profile.skills = Array.isArray(skills)
+        ? skills
+        : skills
+            .split(",")
+            .map((skill) => skill.trim())
+            .filter(Boolean);
     }
 
-    // Upload resume only when a new file is provided
+    // Upload resume only when a file is provided
     if (file) {
       const fileUri = getDataUri(file);
 
       const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
         folder: "resumes",
         resource_type: "raw",
+        public_id: `${Date.now()}-${file.originalname}`,
       });
 
       user.profile.resume = cloudResponse.secure_url;
@@ -227,7 +229,8 @@ export const updateProfile = async (req, res) => {
       success: true,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Update profile error:", error);
+
     return res.status(500).json({
       message: "Internal server error",
       success: false,

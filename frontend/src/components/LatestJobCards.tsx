@@ -1,8 +1,13 @@
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router";
 
 const LatestJobCards = ({ job }) => {
+  const navigate = useNavigate();
   return (
-    <div className="p-5 rounded-md shadow-xl bg-white border border-gray-100 cursor-pointer">
+    <div
+      onClick={() => navigate(`/jobs/${job._id}`)}
+      className="p-5 rounded-md shadow-xl bg-white border border-gray-100 cursor-pointer"
+    >
       <div>
         <h1 className="font-medium text-lg">{job?.company?.name}</h1>
         <p className="text-sm text-gray-500">{job?.location}</p>

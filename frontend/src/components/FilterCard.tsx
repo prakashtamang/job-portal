@@ -1,6 +1,9 @@
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { setSearchedQuery } from "@/redux/jobSlice";
+import { Button } from "@/components/ui/button";
 
 const filterData = [
   {
@@ -9,19 +12,31 @@ const filterData = [
   },
   {
     filterType: "Industry",
-    array: ["Frontend Developer", "Backend Developer", "Fullstack Developer"],
-  },
-  {
-    filterType: "Salary",
-    array: ["0-20k", "21k-40k", "41k-60k", "61k-80k", "80k-100k"],
+    array: [
+      "Frontend Developer",
+      "Backend Developer",
+      "Full Stack Development",
+      "WordPress Developer",
+      "Mobile App Development",
+      "UI/UX Design",
+      "DevOps Engineer",
+      "QA & Testing",
+    ],
   },
 ];
 
 const FilterCard = () => {
   const [selectedValue, setSelectedValue] = useState("");
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(setSearchedQuery(selectedValue));
+  }, [selectedValue]);
+
   const changeHandler = (value) => {
     setSelectedValue(value);
   };
+
   return (
     <div className="w-full bg-white p-3 rounded-md">
       <h1 className="font-bold text-lg">Filter Jobs</h1>
@@ -42,6 +57,17 @@ const FilterCard = () => {
           </div>
         ))}
       </RadioGroup>
+      <hr className="mt-3" />
+      <Button
+        onClick={() => {
+          setSelectedValue("");
+          dispatch(setSearchedQuery(""));
+        }}
+        variant="outline"
+        className="mt-3"
+      >
+        Clear Filter
+      </Button>
     </div>
   );
 };

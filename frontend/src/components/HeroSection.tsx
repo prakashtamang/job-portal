@@ -1,7 +1,19 @@
 import { Button } from "@base-ui/react";
 import { Search } from "lucide-react";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router";
+import { setSearchedQuery } from "@/redux/jobSlice";
 
 const HeroSection = () => {
+  const [query, setQuery] = useState("");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const searchJobHandler = () => {
+    dispatch(setSearchedQuery(query));
+    navigate("/browse");
+  };
   return (
     <div className="text-center">
       <div className="flex flex-col gap-5 my-10">
@@ -19,10 +31,14 @@ const HeroSection = () => {
         <div className="flex w-[40%] shadow-lg border border-gray-200 rounded-full items-center gap-4 mx-auto">
           <input
             type="text"
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="Find your dream jobs"
             className="outline-none border-none w-full pl-3"
           />
-          <Button className="rounded-r-full w-15 h-10 flex justify-center items-center bg-[#6A38C2]">
+          <Button
+            onClick={searchJobHandler}
+            className="rounded-r-full w-15 h-10 flex justify-center items-center bg-[#6A38C2]"
+          >
             <Search className="text-white cursor-pointer" />
           </Button>
         </div>

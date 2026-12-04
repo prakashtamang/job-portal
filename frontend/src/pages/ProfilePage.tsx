@@ -17,6 +17,7 @@ const ProfilePage = () => {
   useGetAppliedJobs();
   const [open, setOpen] = useState(false);
   const { user } = useSelector((store) => store.auth);
+
   return (
     <div>
       <Navbar />
@@ -72,11 +73,11 @@ const ProfilePage = () => {
           {hasResume ? (
             <a
               target="_blank"
-              rel="noopener noreferrer"
               href={user?.profile?.resume}
               className="text-blue-500 w-full hover:underline cursor-pointer"
+              download={user?.profile?.resumeOriginalName || "Resume.pdf"}
             >
-              {user?.profile?.resumeOriginalName}
+              Download Resume
             </a>
           ) : (
             <span>NA</span>
